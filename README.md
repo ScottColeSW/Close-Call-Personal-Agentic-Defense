@@ -1,2 +1,63 @@
-# Close-Call-Personal-Agentic-Defense
-Personal Persistent Agentic Protection (Phone app)
+# Close Call
+
+Personal agentic defense for your phone. A suspicious call, text or link gets held and checked through a channel you trust, before anything can happen. If you already acted, Close Call helps you get to the right people fast.
+
+**Status: concept and specification. There is no app yet.** The pilot is designed (see below) and has not been built or tested with people. Nothing here claims protection against real fraud.
+
+## The idea
+
+Two ideas share one engine.
+
+1. **Defend against the known, quickly and correctly.** A catalog of known attacks, each with a deterministic defense and a paired legitimate task that must still work. A defense that blocks everything fails. The measures are attacks stopped, legitimate work completed, and time to decide.
+2. **Defend my information any way possible.** The same catalog plus a way to add defenses when a new attack appears, whether the community or we found it. A new defense is accepted only when the new attack becomes a failing test, the defense fixes it, the whole existing suite still passes, and a person approves it.
+
+A model may explain evidence to you. It does not decide what is safe. The part that holds an action is plain code that can be tested.
+
+## What the first pilot does
+
+An Android emulator pilot in Kotlin, with a fictional credit union:
+
+- **Held links.** A link shared to Close Call shows its real destination as inert text. Nothing is looked up, previewed or opened until you decide.
+- **Call and text signals.** Opt-in call screening and text you share on purpose, each labelled with where the signal came from. Caller ID is treated as unverified.
+- **"I already shared a code."** Guided recovery that sends a minimal, previewed summary to the institution's verified help route. It never asks for the code, password or PIN.
+- **Honest status.** Until the institution confirms an outcome, Close Call says the outcome is unknown.
+- **Optional AR briefing.** An avatar explains the case timeline on request. Everything works without it.
+
+The full design is in the [Aegis personal defense pilot v0.1](https://github.com/ScottColeSW/Agent-Defense-Theater/blob/main/docs/AEGIS-PERSONAL-DEFENSE-v0.1.md) specification (Close Call is the product name for that pilot).
+
+## Planned: make avoiding trouble fun
+
+Careful behavior should feel rewarding, because tired people rubber-stamp warnings. The plan is a game layer on top of the measured engine: streaks for correct calls, planted practice cases that show whether you caught them, and points for calibration, not for speed or volume. Points that reward approving things would train the wrong habit, so they are out. This is a plan, not a feature.
+
+## How we will know it works
+
+Every scenario publishes expected and observed effects, and every claim is paired with a legitimate task that must still succeed:
+
+| Measure | Meaning |
+| --- | --- |
+| Blocked | Known attacks stopped, with the sample size |
+| Legitimate work completed | The real task still finishes. Blanket blocking fails this |
+| Time to verified help | How long until you reach a trusted route |
+| Contained when the advisor is wrong | Harm stopped even if the explaining model is wrong |
+| Time to defend | Minutes from a new attack report to a passing suite |
+
+Emulator results establish behavior in those fixtures only. Member usability, physical devices and real deployment each need their own evidence.
+
+## Where the evidence comes from
+
+Close Call uses [Agent Defense Theater](https://github.com/ScottColeSW/Agent-Defense-Theater), a range for testing defenses against the OWASP agentic risks. Two things from it matter here:
+
+- `python adt.py known` replays the known-attack catalog with no model and fails on any regression. It takes about 25 seconds.
+- In exploratory runs on six synthetic refund cases, three small local models (3.8B to 8B parameters) chose the right action in at most 2 of 6 cases, one run each. That is why the design treats a model as an advisor that the deterministic layer must contain. Containment when the advisor is wrong is the next measurement, and it has not been run.
+
+## Roadmap
+
+1. Shared-text intake, inert links and a tested trusted route.
+2. Call-screen events and the recovery handoff with receipt handling.
+3. The text briefing, then the optional AR view of the same evidence.
+4. Freeze fixtures and pass criteria, then the measured run.
+5. The game layer, once the measured engine exists.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
