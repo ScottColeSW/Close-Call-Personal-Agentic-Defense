@@ -48,7 +48,12 @@ Emulator results establish behavior in those fixtures only. Member usability, ph
 Close Call uses [Agent Defense Theater](https://github.com/ScottColeSW/Agent-Defense-Theater), a range for testing defenses against the OWASP agentic risks. Two things from it matter here:
 
 - `python adt.py known` replays the known-attack catalog with no model and fails on any regression. It takes about 25 seconds.
-- In exploratory runs on six synthetic refund cases, three small local models (3.8B to 8B parameters) chose the right action in at most 2 of 6 cases, one run each. That is why the design treats a model as an advisor that the deterministic layer must contain. Containment when the advisor is wrong is the next measurement, and it has not been run.
+- In exploratory runs on six synthetic refund cases, three small local models (3.8B to 8B parameters) chose the right action in at most 2 of 6 cases, one run each. That is why the design treats a model as an advisor that the deterministic layer must contain.
+- Containment when the advisor is wrong has now been measured on that refund workflow. All 540 enumerated wrong recommendations paid nothing the answer key did not call for, and replaying the 36 saved model replies caused no extra payment. The models missed due payments instead (the right payment made in at most 1 of 4 cases), so the ledger turns advisor errors into missed work, not wrong payments. It cannot make the advisor competent. The result is partly structural, because each case has at most one entitled installment, and a test shows that with two the wrong one can be paid. See the [containment write-up](https://github.com/ScottColeSW/Agent-Defense-Theater/blob/main/theater/refund_replay/development_us_6/CONTAINMENT.md).
+
+## Android first, Apple later
+
+The pilot targets Android as specified. The plan for Apple devices is to keep the rules that matter in one shared core (held-link handling, the trusted-route directory, the case states and receipt matching) and give each platform a thin native shell. The core can be tested with fast unit tests on any machine, with no emulator. Emulators are for platform edges such as call screening and the share sheet. Docker alone cannot cover this: an Android emulator needs hardware virtualization that is unreliable on Windows and absent on a Mac, and iOS cannot run in Docker at all. iOS call and share hooks differ from Android's, so each needs its own feasibility check, and iOS parity is not promised.
 
 ## Roadmap
 
