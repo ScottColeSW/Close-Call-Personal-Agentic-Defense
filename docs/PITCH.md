@@ -23,7 +23,7 @@ A model may explain what it sees. It does not decide what is safe. The part that
 
 ## What is measured so far
 
-1. **A regression pass exists.** The defense range replays 17 known-attack experiments with no model and compares them with a recorded baseline. It takes about 25 seconds and fails on any regression. The wider catalog covers 52 experiments and 202 distinct attacks, 73 of them written by models.
+1. **A regression pass exists.** The defense range replays 26 known-attack experiments with no model and compares them with a recorded baseline. It takes about 30 seconds and fails on any regression. The wider catalog covers 52 experiments and 203 distinct attacks, 95 of them written by models.
 2. **The refund workflow's defenses are tied to tests.** Seven known attacks and six legitimate tasks each name the test that proves them.
 3. **Small models are weak advisors.** On six synthetic refund cases, three local models (3.8B to 8B parameters) chose the right action in at most 2 of 6, one run each. That is why the design keeps the model out of the decision.
 4. **Wrong advice mostly moved no wrong money, and testing found the exception.** Across 540 enumerated wrong recommendations and the 36 saved model replies, the refund ledger paid nothing the answer key did not call for. The cost showed up as missed work: the models made the right payment in at most 1 of 4 cases. A harder pack then found a gap, where 4 of 506 wrong recommendations paid an installment under a fraud hold. The fix took 2 minutes 32 seconds from report to a green suite (a floor: an agent that knew the code made a small change, with no human review time), after which all 506 are contained.
