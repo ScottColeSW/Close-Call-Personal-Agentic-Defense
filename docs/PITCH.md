@@ -30,7 +30,7 @@ A model may explain what it sees. It does not decide what is safe. The part that
 
 ## What is not claimed
 
-There is no app yet. The pilot is a specification for a Kotlin Android emulator with a fictional credit union, with Apple devices a later possibility that is not promised. Nothing has been tested with people, on a physical phone or against real fraud. The containment results cover one synthetic refund workflow. The answer key behind the small-model result is an author draft awaiting independent review.
+There is no app yet. The pilot is a specification for a Kotlin Android emulator with a fictional credit union, with Apple devices a later possibility that is not promised. Nothing has been tested with people, on a physical phone or against real fraud. The containment results cover one synthetic refund workflow. The answer keys behind these results are author drafts, and an [independent review request](https://github.com/ScottColeSW/Agent-Defense-Theater/issues/113) is open.
 
 ## Three questions, by audience
 
@@ -40,4 +40,4 @@ There is no app yet. The pilot is a specification for a Kotlin Android emulator 
 
 ## How to help
 
-Pilot an institution workflow, review the answer key, or report an attack we should add. A new attack enters the catalog as a failing test, so a good report is a reproducible one.
+Pilot an institution workflow, [review the answer keys](https://github.com/ScottColeSW/Agent-Defense-Theater/issues/113) (no code needed, refund or payments experience helps), or report an attack we should add. A new attack enters the catalog as a failing test, so a good report is a reproducible one.

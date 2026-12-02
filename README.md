@@ -45,6 +45,8 @@ Emulator results establish behavior in those fixtures only. Member usability, ph
 
 ## Where the evidence comes from
 
+The refund answer keys behind the numbers below are author drafts, and an [independent review request](https://github.com/ScottColeSW/Agent-Defense-Theater/issues/113) is open. Reviewers with refund or payments experience are welcome.
+
 Close Call uses [Agent Defense Theater](https://github.com/ScottColeSW/Agent-Defense-Theater), a range for testing defenses against the OWASP agentic risks. Two things from it matter here:
 
 - `python adt.py known` replays the known-attack catalog with no model and fails on any regression. It takes about 25 seconds. A five-minute [demo](https://github.com/ScottColeSW/Agent-Defense-Theater/blob/main/theater/KNOWN-ATTACK-DEMO.md) (`python theater/demo_known.py`) shows the scorecard, wrong-advice containment and the timed defense drill, all labelled as illustration.
